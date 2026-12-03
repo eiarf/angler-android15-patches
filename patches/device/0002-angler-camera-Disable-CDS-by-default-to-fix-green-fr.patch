@@ -1,0 +1,23 @@
+diff --git a/camera/QCamera2/HAL3/QCamera3HWI.cpp b/camera/QCamera2/HAL3/QCamera3HWI.cpp
+index 2479af0..f078146 100644
+--- a/camera/QCamera2/HAL3/QCamera3HWI.cpp
++++ b/camera/QCamera2/HAL3/QCamera3HWI.cpp
+@@ -7726,14 +7726,14 @@ camera_metadata_t* QCamera3HardwareInterface::translateCapabilityToMetadata(int
+                             __func__, tnr_enable, tnr_process_type, type);
+     }
+ 
+-    /* CDS default */
++    /* CDS default: disable by default so low-light img_sw_cds does not corrupt chroma */
+     char prop[PROPERTY_VALUE_MAX];
+     memset(prop, 0, sizeof(prop));
+-    property_get("persist.camera.CDS", prop, "Auto");
+-    cam_cds_mode_type_t cds_mode = CAM_CDS_MODE_AUTO;
++    property_get("persist.camera.CDS", prop, "Off");
++    cam_cds_mode_type_t cds_mode = CAM_CDS_MODE_OFF;
+     cds_mode = lookupProp(CDS_MAP, METADATA_MAP_SIZE(CDS_MAP), prop);
+     if (CAM_CDS_MODE_MAX == cds_mode) {
+-        cds_mode = CAM_CDS_MODE_AUTO;
++        cds_mode = CAM_CDS_MODE_OFF;
+     }
+     m_CdsPreference = cds_mode;
+ 

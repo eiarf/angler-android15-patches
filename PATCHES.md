@@ -16,6 +16,15 @@ This document tracks all device-tree, kernel, and ROM-level patches identified a
 - **Fix:** Add `<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>` to `configs/permissions/privapp-permissions-me.phh.ims.xml`.
 - **Patch File:** `patches/device/0001-angler-Allowlist-READ_PRIVILEGED_PHONE_STATE-for-PhhI.patch`
 
+### 1.2 Camera HAL3: Disable Low-Light CDS (`Chroma Downsampling`) by Default
+- **Target File:** `camera/QCamera2/HAL3/QCamera3HWI.cpp`
+- **Symptom:** Front camera (`2592x1944`) photos in low light have **3/4 of the image solid bright green (`CbCr = 0`)** and only the top-right 1/4 quadrant showing 1/2× scaled chroma.
+- **Root Cause:**
+  - In `QCamera3HWI.cpp`, `property_get("persist.camera.CDS", prop, "Auto")` defaults to `CAM_CDS_MODE_AUTO` (and SELinux denies `android.hardware.camera.provider@2.4-service` from reading `persist.camera.CDS`: `W libc: Access denied finding property "persist.camera.CDS"`).
+  - Under low light, `mm-camera` triggers CDS (`iface_util_calc_cds_trigger: take CDS!`), `mm-camera-img` runs `cac2_comp_apply_cds` -> `img_sw_cds` (downsampling chroma to 1/4 size), and `cac2_comp_process_frame` fails (`ROWNR failed` / `CAC failed`), leaving 3/4 of the chroma plane zeroed out.
+- **Fix:** Change the hardcoded fallback default in `QCamera3HWI.cpp` from `"Auto"` / `CAM_CDS_MODE_AUTO` to `"Off"` / `CAM_CDS_MODE_OFF`.
+- **Patch File:** `patches/device/0002-angler-camera-Disable-CDS-by-default-to-fix-green-fr.patch`
+
 ---
 
 ## 2. Kernel Patches (`eiarf/android_kernel_huawei_angler@lineage-22.2`) — Already Applied
