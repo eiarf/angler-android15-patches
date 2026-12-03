@@ -1,0 +1,11 @@
+diff --git a/AndroidProducts.mk b/AndroidProducts.mk
+index d115fdd..24fd87b 100644
+--- a/AndroidProducts.mk
++++ b/AndroidProducts.mk
+@@ -9,4 +9,5 @@ PRODUCT_MAKEFILES := \
+     $(LOCAL_DIR)/lineage_angler.mk
+ 
+ COMMON_LUNCH_CHOICES := \
+-    lineage_angler-bp1a-userdebug
++    lineage_angler-bp1a-userdebug \
++    lineage_angler-bp1a-user
