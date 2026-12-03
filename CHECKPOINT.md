@@ -31,13 +31,14 @@
 - **Device (`patches/device/`):**
   - `0001-angler-Allowlist-READ_PRIVILEGED_PHONE_STATE-for-PhhI.patch` — Menambahkan `READ_PRIVILEGED_PHONE_STATE` ke `privapp-permissions-me.phh.ims.xml`.
   - `0002-angler-camera-Disable-CDS-by-default-to-fix-green-fr.patch` — Menyetel default `CDS` ke `Off` (`CAM_CDS_MODE_OFF`) di `QCamera3HWI.cpp` agar low-light `img_sw_cds` tidak merusak 3/4 chroma foto kamera depan.
+  - `0003-angler-Add-lineage_angler-bp1a-user-lunch-choice.patch` — Menambahkan `lineage_angler-bp1a-user` ke `COMMON_LUNCH_CHOICES` di `AndroidProducts.mk` untuk target build `-user`.
 - **DumbOS (`patches/frameworks_base/`, `patches/vendor_partner_gms/`, `patches/vendor_dumbos/`):**
   - `0001-fonts-Disable-installable-on-AOSP-fonts-xml-for-Dumb.patch` — Menyetel `installable: false` pada `fonts.xml` dan `font_fallback.xml` di `frameworks/base/data/fonts/Android.bp` agar tidak bentrok dengan `PRODUCT_COPY_FILES` font milik `vendor/dumbos`.
   - `0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` — Mengubah pola `zip2zip` di `vendor/partner_gms/GmsCore/Android.mk` dari `/**` menjadi `/**/*` agar kompatibel dengan `zip2zip` Android 15.
   - `0001-DumbLauncher-Fix-recents_footer_hint-string-referenc.patch` — Mengubah `@string/recents_hint` menjadi `@string/recents_footer_hint` di `vendor/dumbos/apps/DumbLauncher/res/layout/activity_recents.xml`.
 
 ## 3. Issue Terbuka / Keterbatasan Diketahui
-- Patch `0002-angler-camera-Disable-CDS-by-default-to-fix-green-fr.patch` sudah tersimpan di `patches/device/` dan `PATCHES.md`, tinggal di-compile ke `camera.msm8994.so` / ROM `.zip` pada build server berikutnya (build `angler-20261126` belum memuat patch ini).
+- Persiapan build **`-user`** (`lineage_angler-bp1a-user`) sudah siap di `local_manifests/angler.xml`, `prepare_server.sh` (idempotent, default `user`), dan `patches/device/0003-angler-Add-lineage_angler-bp1a-user-lunch-choice.patch`; belum dijalankan di server karena server sedang dipakai proses ROM lain.
 - `CONFIG_SLUB_DEBUG` tidak aktif di `angler_defconfig` (sesuai rekomendasi produksi DumbOS; aktifkan sementara hanya jika terjadi korupsi SLUB saat bring-up).
 
 ## 4. Hipotesis yang Sudah Digugurkan (Ruled-Out)
