@@ -1,0 +1,13 @@
+diff --git a/apps/DumbLauncher/res/layout/activity_recents.xml b/apps/DumbLauncher/res/layout/activity_recents.xml
+index 518b573..a7aac4e 100644
+--- a/apps/DumbLauncher/res/layout/activity_recents.xml
++++ b/apps/DumbLauncher/res/layout/activity_recents.xml
+@@ -109,7 +109,7 @@
+         android:layout_marginTop="10dp"
+         android:fontFamily="monospace"
+         android:gravity="center"
+-        android:text="@string/recents_hint"
++        android:text="@string/recents_footer_hint"
+         android:textColor="@color/dumb_text_hint"
+         android:textSize="10sp" />
+ </LinearLayout>
