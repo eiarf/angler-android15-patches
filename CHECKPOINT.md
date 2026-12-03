@@ -29,7 +29,6 @@
 - **Platform (`LineageOS-Nexus-6P/nexus6p_patches@lineage-22.2`):**
   - Seluruh 19 series patch platform diterapkan bersih di atas `frameworks/base@c57d659cb` & lolos `verify.sh` (30/30 test OK).
 - **Device (`patches/device/`):**
-  - `0001-angler-Allowlist-READ_PRIVILEGED_PHONE_STATE-for-PhhI.patch` — Allowlist `READ_PRIVILEGED_PHONE_STATE` untuk `me.phh.ims`.
   - `0001-angler-Allowlist-READ_PRIVILEGED_PHONE_STATE-for-PhhI.patch` — Menambahkan `READ_PRIVILEGED_PHONE_STATE` ke `privapp-permissions-me.phh.ims.xml`.
   - `0002-angler-camera-Disable-CDS-by-default-to-fix-green-fr.patch` — Menyetel default `CDS` ke `Off` (`CAM_CDS_MODE_OFF`) di `QCamera3HWI.cpp` agar low-light `img_sw_cds` tidak merusak 3/4 chroma foto kamera depan.
 - **DumbOS (`patches/frameworks_base/` & `patches/vendor_partner_gms/`):**
@@ -37,11 +36,12 @@
   - `0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` — Mengubah pola `zip2zip` di `vendor/partner_gms/GmsCore/Android.mk` dari `/**` menjadi `/**/*` agar kompatibel dengan `zip2zip` Android 15.
 
 ## 3. Issue Terbuka / Keterbatasan Diketahui
-- Build `.zip` sudah selesai, belum diuji flash/boot di perangkat fisik Nexus 6P (verifikasi live `Do Not Break List` menyusul saat perangkat tersedia).
+- Patch `0002-angler-camera-Disable-CDS-by-default-to-fix-green-fr.patch` sudah tersimpan di `patches/device/` dan `PATCHES.md`, tinggal di-compile ke `camera.msm8994.so` / ROM `.zip` pada build server berikutnya (build `angler-20261126` belum memuat patch ini).
 - `CONFIG_SLUB_DEBUG` tidak aktif di `angler_defconfig` (sesuai rekomendasi produksi DumbOS; aktifkan sementara hanya jika terjadi korupsi SLUB saat bring-up).
 
 ## 4. Hipotesis yang Sudah Digugurkan (Ruled-Out)
 - *Overriding `fonts.xml`/`font_fallback.xml` via `prebuilt_etc` `overrides` di `vendor/dumbos/prebuilt/Android.bp`:* DIGUGURKAN. `installs-lineage_angler.mk` tetap meng-emit target install AOSP sehingga bentrok di Kati; solusinya adalah `installable: false` di `frameworks/base/data/fonts/Android.bp` (tetap menjaga target host/ravenwood).
+- *Mengatasi foto hijau kamera depan hanya dengan `persist.camera.CDS=Off` di `build.prop`:* DIGUGURKAN. `logcat` membuktikan `android.hardware.camera.provider@2.4-service` ditolak SELinux (`W libc: Access denied finding property "persist.camera.CDS"`), sehingga wajib mengubah fallback default di `QCamera3HWI.cpp`.
 
 ## 5. Bukti Audit Terakhir
 - **Audit Rebuild Full ROM (2026-11-26 03:46 WIB):**
