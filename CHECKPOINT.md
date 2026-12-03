@@ -1,16 +1,16 @@
 # CHECKPOINT — angler (DumbOS / lineage-22.2 Android 15)
 
-- **Tanggal/Waktu:** 2026-12-03 21:09 WIB (Full Build `mka bacon` + Camera CDS Fix + DumbOS Latest)
-- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261203-UNOFFICIAL-angler.zip` (`918,979,296` bytes / ~876.4 MiB, SHA-256: `a53d37c7dc7dcd015ca9eb9a843ec2a12c80e6cbda09c0a5aef722ffd812929b`) | `boot.img` (`12,980,224` bytes, SHA-256: `7675756b96bd02595952829c890fb70166d099dfbc9107f8fe50a99630f1ee21`) | `recovery.img` (`24,571,904` bytes, SHA-256: `4bc1b28521f1152d2518e9c8c0b1181c04577ffb1ca3e8baf23417c8d6423ed0`)
+- **Tanggal/Waktu:** 2026-12-04 00:41 WIB (Clean `-user` Build `lineage_angler-bp1a-user` Selesai & Terverifikasi)
+- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261203-UNOFFICIAL-angler.zip` (`911,803,429` bytes / ~869.6 MiB, `-user`, SHA-256: `1916e12113cba24638ab4d8161d3560abb60222df44f8e0b316246e1251a5dd9`) | `boot.img` (`12,730,368` bytes, SHA-256: `779f02a5cf04ee49b3bb4b8172930f148ee51e2173099a673977199fe3e61115`) | `recovery.img` (`24,489,984` bytes, SHA-256: `aebbc31bfe7c6150c39f3e992bf20fea1209792949ff563ccffe6067c6f402a0`)
 - **Platform Base:** `DumbOS-ROM/android@lineage-22.2` (`BUILD_ID=BP1A.250505.005`, `frameworks/base@9c6aaeec`, `packages/apps/Settings@93d3b733`, `vendor/lineage@bd9c6e69`, `vendor/dumbos@85c24950`)
 - **Device Tree:** `LineageOS-Nexus-6P/android_device_huawei_angler@lineage-22.2`
 - **Vendor Blobs:** `LineageOS-Nexus-6P/android_vendor_huawei_angler@lineage-22.2`
-- **Kernel:** `eiarf/android_kernel_huawei_angler@lineage-22.2` (Linux 3.10, `angler_defconfig` + `CONFIG_RT_GROUP_SCHED=n`) | **SELinux:** Enforcing (default device tree, verifikasi saat Fase 2)
+- **Kernel:** `eiarf/android_kernel_huawei_angler@lineage-22.2` (Linux 3.10, `angler_defconfig` + `CONFIG_RT_GROUP_SCHED=n`) | **SELinux:** Enforcing
 - **Batas Partisi:**
-  - `boot` <= `33554432` bytes (aktual `12980224`, `38.68%`)
-  - `recovery` <= `33554432` bytes (aktual `24571904`, `73.23%`)
-  - `system` <= `3221225472` bytes (aktual `1716331040`, `53.28%`)
-  - `vendor` <= `209715200` bytes (aktual `163672156`, `78.04%`)
+  - `boot` <= `33554432` bytes (aktual `12730368`, `37.94%`)
+  - `recovery` <= `33554432` bytes (aktual `24489984`, `72.99%`)
+  - `system` <= `3221225472` bytes (aktual `1676423712`, `52.04%`)
+  - `vendor` <= `209715200` bytes (aktual `161751132`, `77.13%`)
   - `cache` <= `104857600` bytes (aktual `140` used, `0.00%`)
 
 ## 1. Do Not Break List (Target Verifikasi Bring-Up)
@@ -38,7 +38,7 @@
   - `0001-DumbLauncher-Fix-recents_footer_hint-string-referenc.patch` — Mengubah `@string/recents_hint` menjadi `@string/recents_footer_hint` di `vendor/dumbos/apps/DumbLauncher/res/layout/activity_recents.xml`.
 
 ## 3. Issue Terbuka / Keterbatasan Diketahui
-- Persiapan build **`-user`** (`lineage_angler-bp1a-user`) sudah siap di `local_manifests/angler.xml`, `prepare_server.sh` (idempotent, default `user`), dan `patches/device/0003-angler-Add-lineage_angler-bp1a-user-lunch-choice.patch`; belum dijalankan di server karena server sedang dipakai proses ROM lain.
+- Build **`-user`** (`lineage_angler-bp1a-user`) sudah selesai bersih (`24:12`, 0 error, 0 kontaminasi `bullhead`) dan diunduh ke `"D:\Custom Rom's Stuff\Project Custom Rom Huaweii Nexus 6p\build by me"`; tinggal uji flash/boot di perangkat fisik.
 - `CONFIG_SLUB_DEBUG` tidak aktif di `angler_defconfig` (sesuai rekomendasi produksi DumbOS; aktifkan sementara hanya jika terjadi korupsi SLUB saat bring-up).
 
 ## 4. Hipotesis yang Sudah Digugurkan (Ruled-Out)
@@ -46,13 +46,11 @@
 - *Mengatasi foto hijau kamera depan hanya dengan `persist.camera.CDS=Off` di `build.prop`:* DIGUGURKAN. `logcat` membuktikan `android.hardware.camera.provider@2.4-service` ditolak SELinux (`W libc: Access denied finding property "persist.camera.CDS"`), sehingga wajib mengubah fallback default di `QCamera3HWI.cpp`.
 
 ## 5. Bukti Audit Terakhir
-- **Audit Rebuild Full ROM (2026-11-26 03:46 WIB):**
-  - Build di `waffle.serverhive.in` (`~/dumbos-15`, waktu `25:34`, exit code `0`).
-  - `frameworks/base` memuat `c57d659cb` (full microG signature spoofing + `NavigationBarControllerImpl` fix), `vendor/dumbos` pada `7bc0bdf` (`DumbQuickStepService`).
-  - `DumbOS-22.2-20261125-UNOFFICIAL-angler.zip`: `926,583,625` bytes (~883.7 MiB), SHA-256 lokal terverifikasi 100%: `9c39541cd7618c83e3ccb4aafc01e456bcb89fbdfe36cd1b7b04535506c6ac81`
-  - `boot.img`: `12,980,224` bytes (`38.68%` dari `33,554,432` bytes), SHA-256: `95139e9a0310f5d54f160904471e822ba143a5ac624e77b5495ad660d5bf9895`
-  - `recovery.img`: `24,571,904` bytes (`73.23%` dari `33,554,432` bytes), SHA-256: `94b996929307beaf4f322cd6ebc9601ed0810cc24c7b6ff2fb0610e4c2e1923b`
-  - `system.img`: `1,716,331,040` bytes (`53.28%` dari `3,221,225,472` bytes)
-  - `vendor.img`: `163,672,156` bytes (`78.04%` dari `209,715,200` bytes)
-  - `nexus6p_patches/verify.sh` lulus `30/30` test.
-  - **GitHub Release:** `https://github.com/DumbOS-ROM/releases/releases/tag/angler-20261126`
+- **Audit Clean `-user` Build (2026-12-04 00:41 WIB):**
+  - Build bersih (`repo forall` reset + hapus `bullhead` + `mka installclean`) di `waffle.serverhive.in` (`~/dumbos-15`, waktu `24:12`, exit code `0`, 0 error `-user`).
+  - `DumbOS-22.2-20261203-UNOFFICIAL-angler.zip` (`-user`): `911,803,429` bytes (~869.6 MiB), SHA-256 lokal terverifikasi 100%: `1916e12113cba24638ab4d8161d3560abb60222df44f8e0b316246e1251a5dd9`
+  - `boot.img`: `12,730,368` bytes (`37.94%` dari `33,554,432` bytes), SHA-256: `779f02a5cf04ee49b3bb4b8172930f148ee51e2173099a673977199fe3e61115`
+  - `recovery.img`: `24,489,984` bytes (`72.99%` dari `33,554,432` bytes), SHA-256: `aebbc31bfe7c6150c39f3e992bf20fea1209792949ff563ccffe6067c6f402a0`
+  - `system.img`: `1,676,423,712` bytes (`52.04%` dari `3,221,225,472` bytes)
+  - `vendor.img`: `161,751,132` bytes (`77.13%` dari `209,715,200` bytes)
+  - `nexus6p_patches/verify.sh` lulus `30/30` test sebelum patch device diterapkan.
